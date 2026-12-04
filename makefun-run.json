@@ -3,6 +3,7 @@
   "competition": "u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01",
   "bounty_url": "https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01",
   "repository": "https://github.com/zcfdyxai2027/makefun-word-game",
+  "entrypoint": "main.py",
   "harness": "Antigravity Subagent",
   "agent": {
     "name": "Antigravity",
