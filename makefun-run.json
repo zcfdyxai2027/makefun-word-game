@@ -17,5 +17,8 @@
   "started_at": "2026-12-04T08:42:42Z",
   "ended_at": "2026-12-04T08:50:00Z",
   "steps_count": 6,
-  "transcript_file": "AI_SESSION_LOG.md"
+  "transcript_file": "AI_SESSION_LOG.md",
+  "artifacts": {
+    "entrypoint": "main.py"
+  }
 }
