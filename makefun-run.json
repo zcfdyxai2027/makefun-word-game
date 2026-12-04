@@ -1,0 +1,20 @@
+{
+  "schema": "makefun-run/v1",
+  "competition": "u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01",
+  "bounty_url": "https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01",
+  "repository": "https://github.com/zcfdyxai2027/makefun-word-game",
+  "harness": "Antigravity Subagent",
+  "agent": {
+    "name": "Antigravity",
+    "models": [
+      "gemini-pro"
+    ],
+    "effort": "standard",
+    "mcp_servers": []
+  },
+  "prompt": "Build an original, fun, self-contained Python 3.13 terminal word game (main.py, stdlib only, offline, interactive + deterministic --demo mode, MIT License).",
+  "started_at": "2026-12-04T08:42:42Z",
+  "ended_at": "2026-12-04T08:50:00Z",
+  "steps_count": 6,
+  "transcript_file": "AI_SESSION_LOG.md"
+}

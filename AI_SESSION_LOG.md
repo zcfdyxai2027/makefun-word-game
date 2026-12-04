@@ -1,17 +1,27 @@
-# AI Coding Session Log — WORD ANVIL
+# AI Session Log — LETTER REACTOR
 
-- **Competition:** `u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01` (`https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01`)
-- **Repository:** `https://github.com/zcfdyxai2027/makefun-word-game`
-- **Harness:** Antigravity Controller (`gemini-4-neon-medium`) + Gemini Pro External Brain (`zcfdyx`)
+- **Competition**: `u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01`
+- **Target Directory**: `/tmp/makefun-wordgame-v3`
+- **Runtime**: Pure Python 3.13 standard library (zero external dependencies)
 
-## Build Timeline (UTC)
+## Multi-Turn Engineering Timeline
 
-1. **Task Intake (`2026-12-03T06:49:07Z`)**:
-   - Parsed bounty rules: original, fun, self-contained Python 3.13 terminal word game (stdlib only, offline, interactive + deterministic `--demo` mode with byte-identical repeated runs), MIT License, 3 make.fun live badges, authentic timestamped session transcripts with token usage.
-2. **Original Game Mechanic Design via Gemini Pro (`2026-12-03T06:50:18Z` – `2026-12-03T06:53:32Z`)**:
-   - Designed **WORD ANVIL**: 6-turn tactical forging game where used tiles mutate in place (vowels cycle, consonants advance), chaining Heat (`0 -> * -> * * -> TEMPER BURST +15`) while unused tiles cool down, with next-letter previews shown beneath every tile.
-3. **Implementation & Determinism Verification (`2026-12-03T06:56Z` – `2026-12-03T06:58Z`)**:
-   - Implemented self-contained `main.py` using only safe stdlib (`collections`, `dataclasses`, `random`, `sys`, `typing`) with curated offline dictionary, crisp ASCII anvil board, interactive mode (`hint`/`rules`/`quit`), and deterministic `--demo` bot (`seed=20261203`).
-   - Verified two consecutive `python3 main.py --demo` runs produced byte-identical stdout (SHA-256 `a54a3ecb8e88a5760793932c0f6a574f8438bc799999f8e3bded517ddc7d1956`, 254 pts, 7 Temper Bursts including a 4x Burst on Turn 3) plus interactive smoke test.
-4. **Authentic Transcript Export**:
-   - Exported redacted raw Antigravity session records (`session-transcript.jsonl`) with authentic UTC timestamps and provider token usage into `makefun-run.json` and `transcripts.tar.gz`.
+1. **Turn 1 — Metadata & Workspace Initialization**
+   - Inspected reference README badges and `makefun-run.json` schema.
+   - Created `/tmp/makefun-wordgame-v3/requirements.txt` (stdlib-only) and copied MIT `LICENSE`.
+2. **Turn 2 — Original Game Design & Initial Implementation (`main.py`)**
+   - Designed **LETTER REACTOR**, a 6-turn tactical word game featuring an 8-slot linear board, previewed next-tile cycling (`->X`), **Neighbor Resonance** (adjacent unused slots absorb +1 Charge), **Chain Overload** multipliers (`x2`/`x3` when firing multiple `2+` Charge slots), and `swap A B` tactical repositioning.
+   - Authored `/tmp/makefun-wordgame-v3/main.py` from scratch with interactive mode, `--seed`, and deterministic `--demo` mode.
+3. **Turn 3 — Demo Playtest & First Iterative Revision (`main.py`)**
+   - Executed `python3 main.py --demo` and reviewed board rendering and gameplay pacing.
+   - Applied first `edit_file` revision: aligned ASCII console box borders, added **Surge Streak** (`+5/+10/+15...` for consecutive 4+ letter words), added **Emergency Vent** (`vent A [B C]`, once per run) to prevent deadlocked racks, and hardened input parsing (comma-separated slots, bounds checking).
+4. **Turn 4 — Second Iterative Revision & Determinism Audit (`main.py`)**
+   - Applied second `edit_file` revision: enriched `--help` usage examples (`RawDescriptionHelpFormatter`), expanded post-game breakdown (`RANK` tiers, Overload count, tiles fired, best turn), and documented slot assignment and resonance invariants.
+   - Verified `--help`, piped interactive edge-case commands (`rules`, `hint`, invalid `swap 9 1`, `vent 1 2`, `ZZZZ`, `quit`), and confirmed consecutive `--demo` runs produce identical byte counts (`5638` bytes) and SHA-256 digests.
+5. **Turn 5 — Board Alignment Polish, README & Run Manifest**
+   - Applied a final `edit_file` alignment tweak to the active letter row in `render_board` and re-verified `--demo` determinism (`5638` bytes, SHA-256 `631c0516b06ce201dfda6e52e6c94007c6f001a58e6baa89f47b80771ac73088`).
+   - Authored `README.md` with all 3 live make.fun badges, then revised it via `edit_file` to embed the verified SHA-256 and reproduction commands.
+   - Authored `makefun-run.json` preserving the competition slug and repository metadata.
+6. **Turn 6 — Verification Logs & Cleanup**
+   - Recorded `RUN_LOG.txt` with byte count, SHA-256 verification, and full `--demo` output.
+   - Removed all temporary verification files (`d1.txt`, `d2.txt`) and verified clean directory state.

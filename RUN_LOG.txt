@@ -1,104 +1,108 @@
-make.fun Bounty Verification Log — WORD ANVIL
-Date: 2026-12-03
-Bounty: https://make.fun/bounty/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01
+LETTER REACTOR — DETERMINISTIC RUN & VERIFICATION LOG
+=======================================================
+Command 1: python3 /tmp/makefun-wordgame-v3/main.py --demo > d1.txt
+Command 2: python3 /tmp/makefun-wordgame-v3/main.py --demo > d2.txt
 
-Command: python3 main.py --demo
-Run 1 bytes:   4985
-Run 1 SHA-256: a54a3ecb8e88a5760793932c0f6a574f8438bc799999f8e3bded517ddc7d1956
-Run 2 bytes:   4985
-Run 2 SHA-256: a54a3ecb8e88a5760793932c0f6a574f8438bc799999f8e3bded517ddc7d1956
-Byte-identical: YES
-Dependencies: Python 3.13 standard library only (collections, dataclasses, random, sys, typing)
+Byte Count Verification:
+  d1.txt: 5638 bytes
+  d2.txt: 5638 bytes
 
-=== FULL DETERMINISTIC --demo TRANSCRIPT ===
-================================================================
-   WORD ANVIL  —  6-Turn Tactical Letter-Forging Word Game
-================================================================
-RULES:
-  1. Forge a 3-8 letter English word from the 8 anvil slots.
-  2. Used letters are NOT discarded — they MUTATE IN PLACE:
-       Vowels cycle: A->E->I->O->U->A | Consonants: B->C->D->F...
-  3. Reusing hot slots builds Heat:  .  ->  *  ->  * * -> BURST!
-     Hitting Heat 3 triggers TEMPER BURST (+15 bonus, then cools).
-  4. Unused slots cool down by 1 heat each turn.
-  5. Beat 120 points in 6 turns to master the anvil!
-----------------------------------------------------------------
-MODE: Deterministic Auto-Demo (--demo, seed=20261203)
+SHA-256 Verification (shasum -a 256):
+  d1.txt: 631c0516b06ce201dfda6e52e6c94007c6f001a58e6baa89f47b80771ac73088
+  d2.txt: 631c0516b06ce201dfda6e52e6c94007c6f001a58e6baa89f47b80771ac73088
+  Status: IDENTICAL (100% deterministic)
 
-TURN 1/6   |   SCORE: 0/120   |   TEMPER BURSTS: 0
-  +-----+-----+-----+-----+-----+-----+-----+-----+
-  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8  |   (Slot)
-  |  L  |  C  |  A  |  J  |  H  |  E  |  R  |  A  |   (Letter)
-  |  .  |  .  |  .  |  .  |  .  |  .  |  .  |  .  |   (Heat: .=0, *=1, * *=2 -> next hit BURSTS!)
-  | >M  | >D  | >E  | >K  | >J  | >I  | >S  | >E  |   (Next letter after hammering)
-  +-----+-----+-----+-----+-----+-----+-----+-----+
-  [DEMO PLAYS] > RAJAH
-  >> FORGED: RAJAH  (+29 pts = 17 base + 12 length)
-  >> ANVIL MUTATIONS: #3:A->E, #4:J->K, #5:H->J, #7:R->S, #8:A->E
+Full --demo Output:
+-------------------------------------------------------
+LETTER REACTOR :: DETERMINISTIC DEMO MODE (seed=202612)
 
-TURN 2/6   |   SCORE: 29/120   |   TEMPER BURSTS: 0
-  +-----+-----+-----+-----+-----+-----+-----+-----+
-  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8  |   (Slot)
-  |  L  |  C  |  E  |  K  |  J  |  E  |  S  |  E  |   (Letter)
-  |  .  |  .  |  *  |  *  |  *  |  .  |  *  |  *  |   (Heat: .=0, *=1, * *=2 -> next hit BURSTS!)
-  | >M  | >D  | >I  | >L  | >K  | >I  | >T  | >I  |   (Next letter after hammering)
-  +-----+-----+-----+-----+-----+-----+-----+-----+
-  [DEMO PLAYS] > SLEEK
-  >> FORGED: SLEEK  (+28 pts = 16 base + 12 length)
-  >> ANVIL MUTATIONS: #1:L->M, #3:E->I, #4:K->L, #7:S->T, #8:E->I
+=== HOW TO PLAY LETTER REACTOR ===
+1. Form any 3-to-8 letter English word from the 8 Reactor Slots (each slot once/turn).
+2. Used slots cycle to their `->X` next tile and reset Charge to 0.
+3. NEIGHBOR RESONANCE: Unused slots adjacent to used slots gain +1 Charge (max `###`).
+4. OVERLOAD MULTIPLIER: Each `#` adds +3 pts. Using >=2 Overcharged (`##.`/`###`, marked `*`)
+   slots in one word triggers x2 (or x3 for 3+ slots) CHAIN OVERLOAD!
+5. SURGE STREAK: Consecutive 4+ letter words earn +5/+10/+15... Surge Bonus.
+6. Commands: `<WORD>` | `swap A B` (2/run) | `vent A [B C]` (1/run) | `hint` | `rules` | `quit`
 
-TURN 3/6   |   SCORE: 57/120   |   TEMPER BURSTS: 0
-  +-----+-----+-----+-----+-----+-----+-----+-----+
-  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8  |   (Slot)
-  |  M  |  C  |  I  |  L  |  J  |  E  |  T  |  I  |   (Letter)
-  |  *  |  .  | * * | * * |  .  |  .  | * * | * * |   (Heat: .=0, *=1, * *=2 -> next hit BURSTS!)
-  | >N  | >D  | >O  | >M  | >K  | >I  | >V  | >O  |   (Next letter after hammering)
-  +-----+-----+-----+-----+-----+-----+-----+-----+
-  [DEMO PLAYS] > LIMIT
-  >> FORGED: LIMIT  (+86 pts = 14 base + 12 length + 60 (4x TEMPER BURST!))
-  >> ANVIL MUTATIONS: #1:M->N, #3:I->O[BURST!], #4:L->M[BURST!], #7:T->V[BURST!], #8:I->O[BURST!]
++==================================================================+
+| TURN 1/6 | SCORE   0/150 | SWAPS 2 | VENT 1 | SURGE x0           |
++------------------------------------------------------------------+
+|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
+|    R       P       I       O       L       O       G       J     |
+|   ...     ...     ...     ...     ...     ...     ...     ...    |
+|   ->X     ->X     ->S     ->A     ->W     ->I     ->L     ->T    |
++==================================================================+
+>> PLAYED: IGLOO (+19 pts) | Resonated: [2,8]
 
-TURN 4/6   |   SCORE: 143/120   |   TEMPER BURSTS: 4
-  +-----+-----+-----+-----+-----+-----+-----+-----+
-  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8  |   (Slot)
-  |  N  |  C  |  O  |  M  |  J  |  E  |  V  |  O  |   (Letter)
-  | * * |  .  |  .  |  .  |  .  |  .  |  .  |  .  |   (Heat: .=0, *=1, * *=2 -> next hit BURSTS!)
-  | >P  | >D  | >U  | >N  | >K  | >I  | >W  | >U  |   (Next letter after hammering)
-  +-----+-----+-----+-----+-----+-----+-----+-----+
-  [DEMO PLAYS] > VENOM
-  >> FORGED: VENOM  (+42 pts = 15 base + 12 length + 15 (1x TEMPER BURST!))
-  >> ANVIL MUTATIONS: #1:N->P[BURST!], #3:O->U, #4:M->N, #6:E->I, #7:V->W
++==================================================================+
+| TURN 2/6 | SCORE  19/150 | SWAPS 2 | VENT 1 | SURGE x1           |
++------------------------------------------------------------------+
+|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
+|    R       P       S       A       W       I       L       J     |
+|   ...     #..     ...     ...     ...     ...     ...     #..    |
+|   ->X     ->X     ->Y     ->S     ->T     ->B     ->S     ->T    |
++==================================================================+
+>> PLAYED: SWIRL (+26 pts | SURGE +5) | Resonated: [2,4,8]
 
-TURN 5/6   |   SCORE: 185/120   |   TEMPER BURSTS: 5
-  +-----+-----+-----+-----+-----+-----+-----+-----+
-  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8  |   (Slot)
-  |  P  |  C  |  U  |  N  |  J  |  I  |  W  |  O  |   (Letter)
-  |  .  |  .  |  *  |  *  |  .  |  *  |  *  |  .  |   (Heat: .=0, *=1, * *=2 -> next hit BURSTS!)
-  | >Q  | >D  | >A  | >P  | >K  | >O  | >X  | >U  |   (Next letter after hammering)
-  +-----+-----+-----+-----+-----+-----+-----+-----+
-  [DEMO PLAYS] > JOIN
-  >> FORGED: JOIN  (+18 pts = 13 base + 5 length)
-  >> ANVIL MUTATIONS: #4:N->P, #5:J->K, #6:I->O, #8:O->U
++==================================================================+
+| TURN 3/6 | SCORE  45/150 | SWAPS 2 | VENT 1 | SURGE x2           |
++------------------------------------------------------------------+
+|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
+|    X       P*      Y       A       T       B       S       J*    |
+|   ...     ##.     ...     #..     ...     ...     ...     ##.    |
+|   ->T     ->X     ->E     ->S     ->O     ->I     ->O     ->T    |
++==================================================================+
+>> PLAYED: PASTY (+42 pts | SURGE +10) | Resonated: [1,6,8]
 
-TURN 6/6   |   SCORE: 203/120   |   TEMPER BURSTS: 5
-  +-----+-----+-----+-----+-----+-----+-----+-----+
-  |  1  |  2  |  3  |  4  |  5  |  6  |  7  |  8  |   (Slot)
-  |  P  |  C  |  U  |  P  |  K  |  O  |  W  |  U  |   (Letter)
-  |  .  |  .  |  .  | * * |  *  | * * |  .  |  *  |   (Heat: .=0, *=1, * *=2 -> next hit BURSTS!)
-  | >Q  | >D  | >A  | >Q  | >L  | >U  | >X  | >A  |   (Next letter after hammering)
-  +-----+-----+-----+-----+-----+-----+-----+-----+
-  [DEMO PLAYS] > POCK
-  >> FORGED: POCK  (+51 pts = 16 base + 5 length + 30 (2x TEMPER BURST!))
-  >> ANVIL MUTATIONS: #2:C->D, #4:P->Q[BURST!], #5:K->L, #6:O->U[BURST!]
++==================================================================+
+| TURN 4/6 | SCORE  87/150 | SWAPS 2 | VENT 1 | SURGE x3           |
++------------------------------------------------------------------+
+|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
+|    X       X       E       S       O       B       O       J*    |
+|   #..     ...     ...     ...     ...     #..     ...     ###    |
+|   ->T     ->I     ->K     ->O     ->T     ->I     ->R     ->T    |
++==================================================================+
+>> DEMO ACTION: swap 1 8  (repositioning maxed ### slot into the center flow)
++==================================================================+
+| TURN 4/6 | SCORE  87/150 | SWAPS 1 | VENT 1 | SURGE x3           |
++------------------------------------------------------------------+
+|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
+|    J*      X       E       S       O       B       O       X     |
+|   ###     ...     ...     ...     ...     #..     ...     #..    |
+|   ->T     ->I     ->K     ->O     ->T     ->I     ->R     ->T    |
++==================================================================+
+>> PLAYED: JOBS (+47 pts | SURGE +15) | Resonated: [2,3,7]
 
-================================================================
-  FINAL SCORE: 254 pts  |  BURSTS: 7  |  RANK: LEGENDARY FORGEMASTER
-================================================================
-  FORGE LOG:
-    Turn 1: RAJAH    -> + 29 pts
-    Turn 2: SLEEK    -> + 28 pts
-    Turn 3: LIMIT    -> + 86 pts  [4x BURST!]
-    Turn 4: VENOM    -> + 42 pts  [1x BURST!]
-    Turn 5: JOIN     -> + 18 pts
-    Turn 6: POCK     -> + 51 pts  [2x BURST!]
-================================================================
++==================================================================+
+| TURN 5/6 | SCORE 134/150 | SWAPS 1 | VENT 1 | SURGE x4           |
++------------------------------------------------------------------+
+|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
+|    T       X       E       O       T       I       O       X     |
+|   ...     #..     #..     ...     ...     ...     #..     #..    |
+|   ->A     ->I     ->K     ->T     ->M     ->B     ->R     ->T    |
++==================================================================+
+>> PLAYED: EXIT (+44 pts | SURGE +20) | Resonated: [4,5,7]
+
++==================================================================+
+| TURN 6/6 | SCORE 178/150 | SWAPS 1 | VENT 1 | SURGE x5           |
++------------------------------------------------------------------+
+|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
+|    A       I       K       O       T       B       O*      X     |
+|   ...     ...     ...     #..     #..     ...     ##.     #..    |
+|   ->K     ->F     ->O     ->T     ->M     ->T     ->R     ->T    |
++==================================================================+
+>> PLAYED: TABOO (+57 pts | SURGE +25) | Resonated: [2,3,8]
+
+====================================================================
+FINAL OUTPUT: 235 pts  |  TARGET: 150 pts  |  RANK: CRITICAL GENIUS!!
+--------------------------------------------------------------------
+  Turn 1: IGLOO    -> + 19 pts
+  Turn 2: SWIRL    -> + 26 pts [+5 SURGE]
+  Turn 3: PASTY    -> + 42 pts [+10 SURGE]
+  Turn 4: JOBS     -> + 47 pts [+15 SURGE]
+  Turn 5: EXIT     -> + 44 pts [+20 SURGE]
+  Turn 6: TABOO    -> + 57 pts [+25 SURGE]
+--------------------------------------------------------------------
+STATS: 6 turns | 28 tiles fired | 0 Chain Overloads | Best: TABOO (+57 pts, Turn 6)
+====================================================================
