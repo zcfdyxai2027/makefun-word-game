@@ -1,108 +1,61 @@
-LETTER REACTOR — DETERMINISTIC RUN & VERIFICATION LOG
-=======================================================
-Command 1: python3 /tmp/makefun-wordgame-v3/main.py --demo > d1.txt
-Command 2: python3 /tmp/makefun-wordgame-v3/main.py --demo > d2.txt
+LETTER REACTOR - RUN LOG
+========================
 
-Byte Count Verification:
-  d1.txt: 5638 bytes
-  d2.txt: 5638 bytes
+Entry:      u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01
+Owner/repo: zcfdyxai2027 / makefun-word-game
+Date:       2026-12-04
+Runtime:    Node v26.9.0 (Node 22+ compatible, erasable TS, stdlib only)
 
-SHA-256 Verification (shasum -a 256):
-  d1.txt: 631c0516b06ce201dfda6e52e6c94007c6f001a58e6baa89f47b80771ac73088
-  d2.txt: 631c0516b06ce201dfda6e52e6c94007c6f001a58e6baa89f47b80771ac73088
-  Status: IDENTICAL (100% deterministic)
+BUILD
+----
+Dictionary generator (out-of-repo scratch): reads /usr/share/dict/words,
+filters lowercase 3-8 letter words against a curated common-word core,
+front-codes (prefix-increment) into one string literal -> game/words.js.
+  words in dictionary .................... 3667  (target 3200-4000)
+  demo words verified in dict ............ SPARK FLARE QUARTZ MINT CRANE
+                                           REACT STORM LIGHT PRISM BLAZE
+  round-trip decode check ................ OK
 
-Full --demo Output:
--------------------------------------------------------
-LETTER REACTOR :: DETERMINISTIC DEMO MODE (seed=202612)
+game/ SOURCE SIZES
+------------------
+  game/index.html  .......   2,071 bytes
+  game/style.css  ........  18,001 bytes
+  game/words.js  .........  13,201 bytes
+  game/engine.js  ........  12,968 bytes
+  game/ui.js  ............  17,119 bytes
+  ------------------------------------
+  TOTAL game/ sources ....  63,360 bytes  (55 KiB - 110 KiB band: OK)
 
-=== HOW TO PLAY LETTER REACTOR ===
-1. Form any 3-to-8 letter English word from the 8 Reactor Slots (each slot once/turn).
-2. Used slots cycle to their `->X` next tile and reset Charge to 0.
-3. NEIGHBOR RESONANCE: Unused slots adjacent to used slots gain +1 Charge (max `###`).
-4. OVERLOAD MULTIPLIER: Each `#` adds +3 pts. Using >=2 Overcharged (`##.`/`###`, marked `*`)
-   slots in one word triggers x2 (or x3 for 3+ slots) CHAIN OVERLOAD!
-5. SURGE STREAK: Consecutive 4+ letter words earn +5/+10/+15... Surge Bonus.
-6. Commands: `<WORD>` | `swap A B` (2/run) | `vent A [B C]` (1/run) | `hint` | `rules` | `quit`
+SCREENSHOTS (1280x800 JPEG, q90, headless Chrome via native-WebSocket CDP)
+--------------------------------------------------------------------------
+  screenshots/1-start.jpg   107,994 bytes   rules blueprint card over dimmed reactor
+  screenshots/2-play.jpg    123,838 bytes   Turn 6/10 frozen chain-overload preview
+  screenshots/3-end.jpg      93,939 bytes   REACTOR PERFORMANCE DOSSIER, RANK S
+  all three: 1280 x 800 px, visually inspected: 0 overlap, 0 truncation
 
-+==================================================================+
-| TURN 1/6 | SCORE   0/150 | SWAPS 2 | VENT 1 | SURGE x0           |
-+------------------------------------------------------------------+
-|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
-|    R       P       I       O       L       O       G       J     |
-|   ...     ...     ...     ...     ...     ...     ...     ...    |
-|   ->X     ->X     ->S     ->A     ->W     ->I     ->L     ->T    |
-+==================================================================+
->> PLAYED: IGLOO (+19 pts) | Resonated: [2,8]
+VERIFIED DEMO STATES (seed=1, real commitWord() calls)
+------------------------------------------------------
+  ?shot=play  : AXE IRK ZOO DIE LYRIC -> Turn 6, ALIEN selected (2x 3★ OVERLOAD),
+                formula 5 × ×3 × 1.5 = +23, two +2⚡ SANDWICH arcs + one +1⚡ arc
+  ?shot=end   : YARN LIKE OXIDE CAROL SIZE FINE FORK RAZOR DEGREE CEDAR
+                score 318 -> RANK S, 8 overloads, 15 sandwiches, max heat x2.0
 
-+==================================================================+
-| TURN 2/6 | SCORE  19/150 | SWAPS 2 | VENT 1 | SURGE x1           |
-+------------------------------------------------------------------+
-|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
-|    R       P       S       A       W       I       L       J     |
-|   ...     #..     ...     ...     ...     ...     ...     #..    |
-|   ->X     ->X     ->Y     ->S     ->T     ->B     ->S     ->T    |
-+==================================================================+
->> PLAYED: SWIRL (+26 pts | SURGE +5) | Resonated: [2,4,8]
+DOUBLE RUN
+----------
+  RUN 1: MAKEFUN_OUTPUT_DIR=/tmp/wg-v4-run1 node main.ts
+         exit 0, dossier.json 500,666 bytes, 3 images, 63,774 text chars, no cut
+  RUN 2: MAKEFUN_OUTPUT_DIR=/tmp/wg-v4-run2x node main.ts --output /tmp/wg-v4-run2x
+         exit 0, dossier.json 500,666 bytes, 3 images, 63,774 text chars, no cut
 
-+==================================================================+
-| TURN 3/6 | SCORE  45/150 | SWAPS 2 | VENT 1 | SURGE x2           |
-+------------------------------------------------------------------+
-|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
-|    X       P*      Y       A       T       B       S       J*    |
-|   ...     ##.     ...     #..     ...     ...     ...     ##.    |
-|   ->T     ->X     ->E     ->S     ->O     ->I     ->O     ->T    |
-+==================================================================+
->> PLAYED: PASTY (+42 pts | SURGE +10) | Resonated: [1,6,8]
+  SHA-256 (run 1) b45ff134aec4053e9399ccf0f27ea8c41d2c355cdee03994aa0e76a6abdc8835
+  SHA-256 (run 2) b45ff134aec4053e9399ccf0f27ea8c41d2c355cdee03994aa0e76a6abdc8835
+  identical: YES
 
-+==================================================================+
-| TURN 4/6 | SCORE  87/150 | SWAPS 2 | VENT 1 | SURGE x3           |
-+------------------------------------------------------------------+
-|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
-|    X       X       E       S       O       B       O       J*    |
-|   #..     ...     ...     ...     ...     #..     ...     ###    |
-|   ->T     ->I     ->K     ->O     ->T     ->I     ->R     ->T    |
-+==================================================================+
->> DEMO ACTION: swap 1 8  (repositioning maxed ### slot into the center flow)
-+==================================================================+
-| TURN 4/6 | SCORE  87/150 | SWAPS 1 | VENT 1 | SURGE x3           |
-+------------------------------------------------------------------+
-|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
-|    J*      X       E       S       O       B       O       X     |
-|   ###     ...     ...     ...     ...     #..     ...     #..    |
-|   ->T     ->I     ->K     ->O     ->T     ->I     ->R     ->T    |
-+==================================================================+
->> PLAYED: JOBS (+47 pts | SURGE +15) | Resonated: [2,3,7]
-
-+==================================================================+
-| TURN 5/6 | SCORE 134/150 | SWAPS 1 | VENT 1 | SURGE x4           |
-+------------------------------------------------------------------+
-|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
-|    T       X       E       O       T       I       O       X     |
-|   ...     #..     #..     ...     ...     ...     #..     #..    |
-|   ->A     ->I     ->K     ->T     ->M     ->B     ->R     ->T    |
-+==================================================================+
->> PLAYED: EXIT (+44 pts | SURGE +20) | Resonated: [4,5,7]
-
-+==================================================================+
-| TURN 6/6 | SCORE 178/150 | SWAPS 1 | VENT 1 | SURGE x5           |
-+------------------------------------------------------------------+
-|   [1]     [2]     [3]     [4]     [5]     [6]     [7]     [8]    |
-|    A       I       K       O       T       B       O*      X     |
-|   ...     ...     ...     #..     #..     ...     ##.     #..    |
-|   ->K     ->F     ->O     ->T     ->M     ->T     ->R     ->T    |
-+==================================================================+
->> PLAYED: TABOO (+57 pts | SURGE +25) | Resonated: [2,3,8]
-
-====================================================================
-FINAL OUTPUT: 235 pts  |  TARGET: 150 pts  |  RANK: CRITICAL GENIUS!!
---------------------------------------------------------------------
-  Turn 1: IGLOO    -> + 19 pts
-  Turn 2: SWIRL    -> + 26 pts [+5 SURGE]
-  Turn 3: PASTY    -> + 42 pts [+10 SURGE]
-  Turn 4: JOBS     -> + 47 pts [+15 SURGE]
-  Turn 5: EXIT     -> + 44 pts [+20 SURGE]
-  Turn 6: TABOO    -> + 57 pts [+25 SURGE]
---------------------------------------------------------------------
-STATS: 6 turns | 28 tiles fired | 0 Chain Overloads | Best: TABOO (+57 pts, Turn 6)
-====================================================================
+GATE CHECKS
+-----------
+  [x] makefun check clean: dossier.json == buildDossier(out, caps) byte-for-byte
+  [x] game/index.html present, classic scripts only (loads offline via file://)
+  [x] zero third-party npm dependencies, zero http/https in HTML/CSS/JS
+  [x] zero non-ASCII/Chinese characters in game/ sources
+  [x] no dossier.json or out/ inside the repository
+  [x] screenshots inside the 262,144-byte-per-image cap

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>LETTER REACTOR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bench">
+  <header id="zone-a">
+    <div id="nameplate"><span class="brass">LETTER</span><span class="ivory">REACTOR</span><span class="sub">BRASS &amp; IVORY ANALOG LAB</span></div>
+    <div id="turnbox"><span class="label">TURN</span><span id="turn-num">01</span><span class="sep">/ 10</span></div>
+    <div id="scorebox"><span class="label">SCORE</span><span id="score-digits">0000</span></div>
+    <div id="heatbox"><span class="label">HEAT</span><div id="heat-gauge"><span class="seg"></span><span class="seg"></span><span class="seg"></span></div></div>
+  </header>
+
+  <section id="zone-b">
+    <div id="chamber">
+      <div class="chamber-title">WORD REACTION CHAMBER</div>
+      <div id="selected-cards"></div>
+      <div id="valid-lamp">VALID WORD</div>
+    </div>
+    <div id="formula-board">
+      <div class="f-title">REAL-TIME FORMULA</div>
+      <div id="formula-line"></div>
+    </div>
+  </section>
+
+  <section id="zone-c">
+    <div id="arc-layer"><svg id="arcs" preserveAspectRatio="none"></svg></div>
+    <div id="reactor"><div id="slots"></div></div>
+    <div id="queue-zone">
+      <div class="q-title">NEXT QUEUE</div>
+      <div id="queue"></div>
+    </div>
+  </section>
+
+  <footer id="zone-d">
+    <div id="tactics">
+      <button class="tac-btn" id="swap-btn">SWAP <span class="uses">[TAB] x2</span></button>
+      <button class="tac-btn" id="vent-btn">VENT <span class="uses">[SPACE] x2</span></button>
+    </div>
+    <div id="launchpad">
+      <button class="big-btn" id="ignite-btn">IGNITE WORD [ENTER]</button>
+      <button class="big-btn alt" id="clear-btn">CLEAR [ESC]</button>
+    </div>
+    <div id="log"><div class="log-title">THERMAL LOG</div><div id="log-lines"></div></div>
+  </footer>
+
+  <div id="overlay"></div>
+</div>
+<script src="words.js"></script>
+<script src="engine.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
